@@ -1,6 +1,6 @@
 # casa ícaro
 
-**[Try the live demo](https://crowley15.github.io/winter-home-dashboard/)** · [Download the project](https://github.com/crowley15/winter-home-dashboard/archive/refs/heads/main.zip) · [Install in Home Assistant](#install-in-home-assistant) · [Card source](winter-home.js)
+**[Try the live demo](https://crowley15.github.io/casa-icaro/)** · [Download the project](https://github.com/crowley15/casa-icaro/archive/refs/heads/main.zip) · [Install in Home Assistant](#install-in-home-assistant) · [Card source](winter-home.js)
 
 An illustrated Home Assistant dashboard for a shared tablet or phone. The ski trail gives way to a warm A-frame at night. Each drawing sits inside its card, leaving the controls easy to read.
 
