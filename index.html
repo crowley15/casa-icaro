@@ -1,23 +1,7 @@
 <!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>casa ícaro · Sample household</title>
-<style>
-body{max-width:1360px;margin:auto;background:#e6e3db;color:#183841;font:16px system-ui,sans-serif}
-body:has(.dark){background:#101e29}
-header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;gap:10px}
-button{color:inherit;background:#fffcf4;border:1px solid #829495;border-radius:10px;padding:10px;cursor:pointer;font:inherit}
-winter-home{margin:auto}winter-home.phone{max-width:390px}
-@media(max-width:500px){header button{display:none}}
-</style>
-<header><strong>casa ícaro · Sample household</strong><button>Phone layout</button></header>
-<winter-home></winter-home>
-<script type="module">
-import './winter-home.js';
-const card=document.querySelector('winter-home');
-card.setConfig({demo:true});
-document.querySelector('header button').onclick=e=>{
- e.target.textContent=card.classList.toggle('phone')?'Tablet layout':'Phone layout';
-};
-</script></html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>casa ícaro · Interactive dashboard</title>
+<link rel="stylesheet" href="casa.css?v=16">
+<body><header><strong>casa ícaro</strong><small>Interactive demo · Fictional household</small><button id="layout">Phone layout</button></header>
+<div id="shell"><nav></nav><main></main><dialog aria-labelledby="heading"></dialog><output role="status" hidden></output></div>
+<script type="module" src="casa.js?v=16"></script></body></html>

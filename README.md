@@ -8,7 +8,7 @@ An illustrated Home Assistant dashboard for a shared tablet or phone. The ski tr
 
 ## Explore the dashboard
 
-Open the demo and tap **Library visit** to see the event’s time, location and notes. Choose **Calendar** and tap **Fitness** to hide its classes. Try **Night** or switch to **Phone layout**. The demo runs in your browser with fictional data and no connection to a home.
+Open the demo and tap an event on **Home** or **Calendar** to see the event’s time, location and notes. Choose **Calendar** and tap **Fitness** to show or hide its classes. Try **Night** or switch to **Phone layout**. The demo runs in your browser with fictional data and no connection to a home.
 
 <details>
 <summary>Open the screenshot gallery · 14 more views</summary>
@@ -34,7 +34,15 @@ python3 -m http.server 8080 --bind 127.0.0.1
 
 Open [the local demo](http://127.0.0.1:8080/). Switch to Night, move a light slider, hide a calendar, and narrow the browser to phone width. Demo values are fictional. No Home Assistant connection or build step is required. Stop the server with Ctrl+C.
 
-## Eight views
+## Interactive demo and installable card
+
+The [interactive demo](https://crowley15.github.io/casa-icaro/) follows the tablet and phone layouts of dashboard revision 15. Use **More** for the weekly calendar, energy, music, TV remote and vacuum room picker. Try adjusting the lights, switching on a scene or dismissing a low-range notification. After 30 seconds of inactivity the display returns Home. Reload to reset the simulated state.
+
+The demo uses [casa.js](casa.js) and [casa.css](casa.css). The map, floor plans, camera illustrations and events are fictional. Actions simulate local changes only. No accounts, hardware or API keys are required.
+
+The separate **installable card** below has eight views with configurable Home Assistant entities. Installing the card does not install the entire simulated household.
+
+## Eight installable views
 
 | View | What you can do |
 | --- | --- |
@@ -76,4 +84,4 @@ This is a portable edition. It leaves out the original home's tracking map, floo
 
 If Home Assistant says the custom element is missing, verify the module URL, confirm all three files are in the same directory, then reload the browser. When upgrading, change the version query in the resource URL. For empty cards, verify the mapped entity ID, units and dashboard user's access.
 
-Run `node test.mjs` with Node 20 or later for offline checks of navigation, demo isolation, calendar filtering, theme changes, daily energy and light commands. The tests use simulated entities. Verify your own scripts and devices separately.
+Run `npm test` with Node 20 or later for offline checks of navigation, demo isolation, calendar filtering, theme changes, daily energy and light commands. The tests use simulated entities. Verify your own scripts and devices separately.
