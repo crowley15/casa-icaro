@@ -1,0 +1,45 @@
+title: Winter Home
+views:
+  - title: Home
+    path: home
+    type: panel
+    cards:
+      - type: custom:winter-home
+        # First load uses sample data. Review the mappings before enabling live controls.
+        demo: true
+        return_seconds: 30
+        entities:
+          weather: weather.example
+          solar: sensor.example_solar_power
+          consumption: sensor.example_home_power
+          battery: sensor.example_battery_percent
+          imported: sensor.example_daily_import
+          exported: sensor.example_daily_export
+          car: sensor.example_first_car_charge
+          second_car: sensor.example_second_car_charge
+          tv: media_player.example_tv
+          music: media_player.example_speaker
+          upstairs: vacuum.example_upstairs
+          downstairs: vacuum.example_downstairs
+          tasks: todo.example_list
+          laundry: sensor.example_washer
+        calendars:
+          - {name: Personal, entity: calendar.example_personal}
+          - {name: Family, entity: calendar.example_family}
+          - {name: Community, entity: calendar.example_community}
+          - {name: Fitness, entity: calendar.example_fitness, hidden: true}
+        lights:
+          - {name: Kitchen, entity: light.example_kitchen}
+          - {name: Living room, entity: light.example_living_room}
+          - {name: Hall, entity: light.example_hall}
+          - {name: Office, entity: light.example_office}
+        routines:
+          - {name: Leave, script: script.example_leave}
+          - {name: Return, script: script.example_return}
+          - {name: Cook, script: script.example_cook}
+          - {name: Relax, script: script.example_relax}
+        apps:
+          - {name: Live TV, script: script.example_live_tv}
+          - {name: Movies, script: script.example_movies}
+          - {name: Sports, script: script.example_sports}
+          - {name: Music, script: script.example_music}
