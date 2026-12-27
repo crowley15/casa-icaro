@@ -61,15 +61,22 @@ const lights=()=>grid(['Living spaces','Bed & bath','Office & utility'].map((n,i
 }))))
 const energy=()=>grid([card('Power now','<div class="flow"><span></span>'+stat('Solar ↓','4.52 kW','gold')+'<span></span>'+stat('Charging ←','0.60 kW')+art(0)+stat('→ Export','0.75 kW')+'<span></span>'+stat('↓ Home','3.17 kW')+'</div>'),stack(card('Powerwall',line('Battery charge','74%')+'<progress max="100" value="74"></progress>'+line('Capacity','13.5 kWh'),'on'),card('Solar',line('Generated today','25.6 kWh')+line('Estimate today','32 kWh')+line('Tomorrow','29 kWh')+b('Forecast','Solar forecast')),card('Grid today',line('Imported','6.4 kWh')+line('Exported','9.2 kWh')+line('Net export today','2.8 kWh')+b('History & sources','History')))],2)
 const garage=()=>grid(['Forest SUV','Midnight EV'].map((n,i)=>stack(band(n,7+i,`<strong class="stat">${i?43:82}%</strong>${i?95:246} mi · ${!i?'Unplugged':charging?'Charging':'Plugged in'}`,i?'green':'blue'),card(i?'Vehicle':'Charger',i?line('Cabin','65°F')+line('Outside','32°F')+line('Odometer','12,872 mi')+line('Plug','Connected'):line('Session','9.4 kWh')+line('Charging power',charging?'7.2 kW':'0 kW')+line('Session cost','$1.41')+line('Charge limit',limit+'%')),tiles([b('Vehicle details','car:'+i),i?b('Charge limit','limit'):b(charging?'Stop charging':'Start charging','charge')]))),2)
-let selectedShow='',guide=0
-const categories=['Premier League','Champions League','College football · Top 25','Harry Potter','Automations']
+let selectedShow='',guide=5,team18=0
+const categories=['Premier League','Champions League','Top 25 + favorites','Harry Potter','Automations','Favorites','College Football Playoff']
 const listings=[
  [['City vs. Forest','YouTube TV','Live · USA Network'],['Albion vs. Wanderers','Peacock','Tomorrow · 10 AM']],
  [['Athletic vs. Sporting','Paramount+','Tuesday · 1 PM'],['Dynamo vs. United','Paramount+','Wednesday · 1 PM']],
  [['#8 Wolves vs. #15 Hawks','YouTube TV','Live · ESPN'],['#21 Bears vs. Tigers','YouTube TV','Friday · 5 PM']],
  [['Harry Potter · Episode 1','HBO Max','Available'],['Harry Potter · Episode 2','HBO Max','Available'],['Harry Potter · Episode 3','HBO Max','Sunday · 6 PM']]
 ]
-const schedules=()=>stack(tiles(categories.map((n,i)=>b(n,'guide:'+i,i===guide?'on':'')),shell.clientWidth<790?2:5),guide===4?card('Scheduled routines',line('Good morning','Weekdays · 7 AM')+line('Match day','Automatic tuning')+line('Night vacuum','9 PM')):card(categories[guide],stack(...listings[guide].map(([n,service,time],i)=>b('<span>'+time+' · '+n+'</span><span>'+service+' ›</span>','show:'+guide+':'+i,'split')),'<small>Sample listings · Choose a title to try the TV controls.</small>')),b('TV & sound'))
+const teams18=['All','City','Wolves','Tigers','Rams','Knights']
+listings[2].push(['Rams vs. Knights','YouTube TV','Saturday · 2 PM'])
+listings[6]=[['#3 Hawks vs. #6 Bears','YouTube TV','Quarterfinal · ESPN']]
+listings[2].push(...listings[6])
+const schedules=()=>{
+listings[5]=[listings[0][0],...listings[2].slice(0,3)]
+const league=[0,1,2,6].includes(guide)
+return stack(tiles([5,0,3,4].map(i=>b(i===0?'Leagues':categories[i],'guide:'+i,(i===0?league:i===guide)?'on':'')),shell.clientWidth<790?2:4),guide===5?tiles(teams18.map((n,i)=>b(n,'club:'+i,i===team18?'on':'')),shell.clientWidth<790?3:6):league?tiles([0,1,2,6].map(i=>b(i===6?'CFP':i===2?'College football':categories[i],'guide:'+i,i===guide?'on':'')),shell.clientWidth<790?2:4):'',guide===4?card('Scheduled routines',line('Good morning','Weekdays · 7 AM')+line('Match day','Automatic tuning')+line('Night vacuum','9 PM')):card(categories[guide],stack(...listings[guide].map(([n,service,time],i)=>guide===5&&team18&&!n.includes(teams18[team18])?'':b('<span>'+time+' · '+n+'</span><span>'+service+' ›</span>','show:'+guide+':'+i,'split')),'<small>Sample listings · Choose a title to try the TV controls.</small>')),b('TV & sound'))}
 const tvTitle=()=>selectedShow||['The long trail','Winter wildlife · Nature TV','Cabin workshop','Snow day','Saturday match','Stargazing','Game highlights','Mountain stories'][apps.indexOf(app)]
 const tvView=()=>grid([stack(band('Living room · Google TV',1,tv?`<strong class="stat">${playing?'Playing':'Paused'}</strong>${app} · ${tvTitle()}`:'Display off','peach'),tiles([b(tv?'TV off':'TV on','power'),b('Mute','mute'),b('Volume '+vol,'vol')],3),card('Google TV apps',tiles(appBtns(apps),4)),tiles(actions(['Music','Schedules']))),card('Google TV remote',tiles(actions(['Back','↑','Home screen','←','Select','→','Previous','↓','Next'],'remote:'),3)+'<br>'+tiles([b('Volume −','minus'),b(playing?'Pause':'Play','play'),b('Volume +','plus')],3)+'<br><h3>Volume presets · by count</h3>'+tiles([10,15,20,25,30].map(v=>b(v,'vol:'+v,v===vol?'on':'')),5))],2)
 const musicView=()=>grid([stack(band('Spotify',5,`<h2>${tracks[song]}</h2>${music?'Playing':'Paused'} · ${speaker}`,'peach'),tiles([b('Previous','skip:4'),b(music?'Pause':'Play','music'),b('Next','skip:1')],3),card('Recently played',tracks.map((n,i)=>b(n+' · '+['Playlist','Radio','Playlist','Mix','Playlist'][i]+'   ▷','track:'+i,'flat')).join(''))),card('Speakers',`<label>Volume · <b>${volume}%</b><input type="range" data-music="1" value="${volume}"></label>`+tiles(['Everywhere','Living room','Kitchen','Office'].map(n=>b(n,'speaker:'+n,n===speaker?'on':'')))+'<br>'+b('TV & sound'))],2)
@@ -132,6 +139,7 @@ function act(k){
  case 'charge':charging=!charging;break
  case 'limit':if(!x)return pop('Charge limit',tiles([60,70,80,90,100].map(n=>b(n+'%','limit:'+n,limit===n?'on':''))));limit=i;note('Charge limit · '+i+'%');break
  case 'car':return pop(i?'Midnight EV':'Forest SUV',line('Range',i?'95 miles':'246 miles')+line('Battery',i?'43%':'82%')+line('Doors','Locked')+line('Location','Home'))
+ case 'club':team18=i;break
  case 'guide':guide=i;break
  case 'show':{const [n,service,time]=listings[i][+y];selectedShow=n;app=service;tv=true;playing=/Live|Available/.test(time);if(!playing)selectedShow+=' · '+time;return go('TV & sound')}
  case 'app':selectedShow='';app=x;playing=tv=true;note(app+' · Sample playback');break
