@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const code=readFileSync(new URL('casa.js',import.meta.url),'utf8')
 assert.doesNotMatch(code,/fetch\(|WebSocket|https?:|callService|callWS|\.icloud\./)
-const stub=()=>({classList:{toggle(){}},close(){this.open=false},showModal(){this.open=true}})
+const stub=()=>({dataset:{},classList:{toggle(){}},close(){this.open=false},showModal(){this.open=true}})
 const nodes={'#shell':stub(),main:stub(),nav:stub(),dialog:stub(),output:stub(),'#layout':stub()}
 const doc={querySelector:k=>nodes[k],body:stub()}
 const demo=new Function('document','window','setTimeout','setInterval',code+';return {act,views,go,draw,hidden,levels,chosen,events}')(doc,{addEventListener(){},scrollTo(){}},()=>{},()=>{})

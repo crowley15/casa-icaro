@@ -8,7 +8,7 @@ const grid=(a,n=3,c='')=>`<div class="grid ${c}" style="--n:${n}">${a.join('')}<
 const tiles=(a,n=2,c='')=>`<div class="tiles ${c}" style="--n:${n}">${a.join('')}</div>`
 const stack=(...a)=>`<div class="stack">${a.join('')}</div>`
 const card=(name,body,c='')=>`<section class="${c}">${name?'<h2>'+name+'</h2>':''}${body}</section>`
-const art=i=>`<span class="art" style="--x:${i%3*50}%;--y:${Math.floor(i/3)*50}%"></span>`
+const art=i=>`<span class="art pic${i}" style="--x:${i%3*50}%;--y:${Math.floor(i/3)*50}%"></span>`
 const title=(n,k=n)=>b(n,k,'title')
 const band=(n,i,body,t='blue',key='')=>`<div class="band" style="--tone:var(--${t})"><div>${key?title(n,key):'<h2>'+n+'</h2>'}${body}</div>${art(i)}</div>`
 const line=(n,v)=>`<div class="line"><span>${n}</span><b>${v}</b></div>`
@@ -37,7 +37,7 @@ const seen=e=>!hidden.has(e.owner)
 const agenda=()=>card('',title('Family calendar','Calendar')+events.filter(e=>seen(e)&&e.start>new Date()).slice(0,3).map(e=>b(`<span>${e.i?date(e.start,{weekday:'short',day:'numeric'}):'Today'}</span><span style="--t:${colors[e.owner]}"><b>${e.name}</b><small>${clock(e.start)} · ${owners[e.owner]}</small></span>`,'event:'+e.id,'entry flat')).join('')+ (hidden.size===4?'<p>All calendars hidden</p>':'')+b('▦  This week  ›','Calendar','all'),'agenda')
 const sceneBtns=a=>a.map(n=>b(n,'scene:'+n,scene===n?'on':''))
 const appBtns=a=>a.map(n=>b(n,'app:'+n,tv&&app===n?'on':''))
-const top=()=>`<aside>${b(alert?'♢  1':'♢  Alerts','Alerts',alert?'warn':'')}<strong>${date(now,{weekday:'long',month:'long',day:'numeric'})}</strong><span class="push"></span>${b('Timers')+b(sleep?'Sleep on':'Sleep mode','sleep','desk')+b(alarm?'Armed':'Disarmed','Security','on')+b(night?'☀ Day':'☾ Night','theme')}</aside>`
+const top=()=>`<aside>${b(alert?'♢  1':'♢  Alerts','Alerts',alert?'warn':'')}<strong>${date(now,shell.clientWidth<790?{weekday:'short',day:'numeric',month:'short'}:{weekday:'long',month:'long',day:'numeric'})}</strong><span class="push"></span>${b('Timers')+b(sleep?'Sleep on':'Sleep mode','sleep','desk')+b(alarm?'Armed':'Disarmed','Security','on')+b(night?'☀ Day':'☾ Night','theme')}</aside>`
 const pad=s=>'<div class="pad">'+s+'</div>'
 const home=()=>{
  const hero=b(`<span class="scene"></span><span class="split"><strong class="time" id="time">${clock(new Date())}</strong><span>${night?'☾ 23° Clear':'☀ 32° Sunny'}</span></span>`,'Weather','hero')
@@ -45,7 +45,7 @@ const home=()=>{
  const energy=card('',band('Energy',0,'Solar <b>4.52 kW</b><br>Home <b>3.17 kW</b><br>Net export today <b>2.8 kWh</b>','blue','Energy')+pad(tiles([stat('Solar estimate',night?'29 kWh':'32 kWh','card'),stat('Powerwall','74%','card')])),'tight')
  const media=card('',band('TV & sound',1,tv?app+' · '+(playing?'Playing':'Paused')+'<br>'+tvTitle():'Display off','peach','TV & sound')+pad(tiles(appBtns(apps.slice(0,4)))),'tight')
  const clean=card('',band('Vacuums',2,'Upstairs · '+bots[0]+' · 100%<br>Downstairs · '+bots[1]+' · 90%','green','Cleaning')+pad(tiles([b('Choose rooms','Cleaning','on'),b('Shortcuts','Presets'),b('Upstairs','bot:0'),b('Downstairs','bot:1')])),'tight')
- if(shell.clientWidth<790)return stack(top(),hero,tiles(sceneBtns(scenes.slice(0,2))),agenda(),tiles([b('Front door','cam:0'),b('Tasks'),b('TV','TV & sound'),b('Music'),b('Energy · 2.8 kWh net export','Energy'),b('Vacuums','Cleaning'),b('Map'),b('Cameras')],2),tiles(actions(['Bedside','Recipes'])))
+ if(shell.clientWidth<790)return stack(top(),hero,tiles(sceneBtns(scenes.slice(0,2))),agenda(),tiles([b('Front door','cam:0'),b('Tasks'),b('TV','TV & sound'),b('Music'),b('Energy · 2.8 kWh','Energy'),b('Vacuums','Cleaning'),b('Map'),b('Cameras')],4),tiles(actions(['Bedside','Recipes'])))
  return stack(top(),grid([hero,agenda(),routines,energy,media,clean]),grid([tile('Front Door',3,'Open camera','green','cam:0'),tile('Tasks',4,(4-done.size)+' · Todoist','card'),tile('Music',5,tracks[song],'peach'),tile('Laundry',6,'Washer finished · Dryer off','blue')],4,'four'))
 }
 const calendar=()=>{
@@ -53,7 +53,7 @@ const calendar=()=>{
  const rows=i=>events.filter(e=>e.i===i&&seen(e))
  const item=e=>b(`<small>${clock(e.start)}</small><br>${e.name}`,'event:'+e.id,'flat').replace('class="flat"',`class="flat" style="--t:${colors[e.owner]}"`)
  return stack(`<aside class="wrap">${b('‹ Week','prev')}<b>${date(day(start))} – ${date(day(start+6))}</b>${b('Week ›','next')+b('Today','today')}<span class="push"></span>${owners.map((n,i)=>b((hidden.has(i)?'○ ':'✓ ')+n,'filter:'+i,hidden.has(i)?'':'on')).join('')}</aside>`,
- '<div class="week">'+days.map((i,j)=>`<div class="day ${j===sel?'active':''}">${b(date(day(i),{weekday:'short',day:'numeric'}),'day:'+j,'flat')}${rows(i).map(item).join('')}</div>`).join('')+'</div>',
+ shell.clientWidth<790?tiles(days.map((i,j)=>b(date(day(i),{weekday:'short'})+'<br>'+day(i).getDate(),'day:'+j,j===sel?'on':'')),7,'dates'):'<div class="week">'+days.map((i,j)=>`<div class="day ${j===sel?'active':''}">${b(date(day(i),{weekday:'short',day:'numeric'}),'day:'+j,'flat')}${rows(i).map(item).join('')}</div>`).join('')+'</div>',
  card(date(day(start+sel)),rows(start+sel).map(e=>b(clock(e.start)+' · '+e.name+'   /   '+e.place+'  ›','event:'+e.id,'flat')).join('')||'No visible events'))
 }
 const lights=()=>grid(['Living spaces','Bed & bath','Office & utility'].map((n,i)=>stack('<h2>'+n+'</h2>',...rooms.slice(i*4,i*4+4).map((r,j)=>{
@@ -85,7 +85,7 @@ const timerText=()=>{let n=Math.max(0,Math.ceil((timer-Date.now())/1000));return
 function draw(){
  document.body.classList.toggle('dark',night)
  $('nav').innerHTML=pages.map((n,i)=>b(icon(i)+n,n,(pages.includes(page)?page:'More')===n?'on':'')).join('')
- main.innerHTML=(page==='Home'?'':`<aside>${b('‹ Home','Home')}<strong>${page}</strong><span class="push"></span>${b(night?'☀ Day':'☾ Night','theme')}</aside>`)+views[page]()
+ main.dataset.page=page;main.innerHTML=(page==='Home'?'':`<aside>${b('‹ Home','Home')}<strong>${page}</strong><span class="push"></span>${b(night?'☀ Day':'☾ Night','theme')}</aside>`)+views[page]()
 }
 function pop(n,s){
  modal.innerHTML=`<div class="split"><h2 id="heading">${n}</h2>${b('Close','close')}</div>`+s
@@ -142,7 +142,7 @@ function act(k){
  case 'bot':return pop(i?'Downstairs':'Upstairs',line('Status',bots[i])+tiles([b('Choose rooms','Cleaning'),b('Return to dock','dock:'+i)]))
  case 'Presets':return pop('Presets & controls',tiles(actions(['Day Mop','Kitchen','Night Mop','Night Vacuum','Full Clean','Dock all'],'preset:')))
  case 'preset':bots[0]=x==='Dock all'?'Docked':x;if(x==='Dock all')bots[1]='Docked';note(x);break
- case 'cam':return pop(cameras[i],art([3,4,0][i]).replace('class="art"','class="art" style-placeholder').replace('style-placeholder style="','style="max-width:320px;margin:auto;')+'<p>Illustration · No live camera connection</p>')
+ case 'cam':return pop(cameras[i],'<div style="max-width:320px;margin:auto">'+art([3,4,0][i])+'</div>'+'<p>Illustration · No live camera connection</p>')
  case 'person':return pop(i?'Sam':'Alex',line('Location',i?'Home':'Maple Library')+line('Updated','Just now'))
  case 'timer':timer=i?Date.now()+60000*i:0;break
  case 'recipe':return pop(['Winter soup','Oat pancakes','Roasted carrots'][i],'<p>'+['Simmer diced squash, carrots and stock until tender. Blend and season.','Mix oats, milk and egg. Cook in a buttered pan until golden on both sides.','Toss carrots with olive oil and thyme. Roast at 425°F for 25 minutes.'][i]+'</p>'+b('Set a timer','Timers'))
