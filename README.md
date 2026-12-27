@@ -11,7 +11,7 @@ An illustrated Home Assistant dashboard for a shared tablet or phone. The ski tr
 Open the demo and tap an event on **Home** or **Calendar** to see the event’s time, location and notes. Choose **Calendar** and tap **Fitness** to show or hide its classes. Try **Night** or switch to **Phone layout**. The demo runs in your browser with fictional data and no connection to a home.
 
 <details>
-<summary>Open the screenshot gallery · 14 more views</summary>
+<summary>Open the screenshot gallery · 16 more views</summary>
 
 <table>
 <tr><td width="50%"><strong>Home after dark</strong><br><a href="home-night.jpg"><img src="home-night.jpg" alt="Home after dark"></a></td><td width="50%"><strong>The week across four calendars</strong><br><a href="week.jpg"><img src="week.jpg" alt="The week across four calendars"></a></td></tr>
@@ -21,6 +21,7 @@ Open the demo and tap an event on **Home** or **Calendar** to see the event’s 
 <tr><td width="50%"><strong>TV and music</strong><br><a href="media.jpg"><img src="media.jpg" alt="TV and music"></a></td><td width="50%"><strong>Two vehicles</strong><br><a href="garage.jpg"><img src="garage.jpg" alt="Two vehicles"></a></td></tr>
 <tr><td width="50%"><strong>Upstairs and downstairs</strong><br><a href="cleaning.jpg"><img src="cleaning.jpg" alt="Upstairs and downstairs"></a></td><td width="50%"><strong>Routines, tasks and laundry</strong><br><a href="house.jpg"><img src="house.jpg" alt="Routines, tasks and laundry"></a></td></tr>
 <tr><td width="50%"><strong>Phone layout · Home</strong><br><a href="phone.jpg"><img src="phone.jpg" alt="Phone layout · Home"></a></td><td width="50%"><strong>Phone layout · Calendar</strong><br><a href="phone-week.jpg"><img src="phone-week.jpg" alt="Phone layout · Calendar"></a></td></tr>
+<tr><td><strong>Music and recent listening</strong><br><a href="music.jpg"><img src="music.jpg" alt="Music and recent listening"></a></td><td><strong>More destinations</strong><br><a href="more.jpg"><img src="more.jpg" alt="More destinations"></a></td></tr>
 </table>
 </details>
 
