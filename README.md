@@ -1,12 +1,30 @@
 # casa ícaro
 
-An illustrated Home Assistant dashboard for a kitchen tablet or phone. Follow a family onto the ski trail by day and into a warm A-frame at night. The drawings live inside the cards so the controls keep their contrast.
+**[Try the live demo](https://crowley15.github.io/winter-home-dashboard/)** · [Download the project](https://github.com/crowley15/winter-home-dashboard/archive/refs/heads/main.zip) · [Install in Home Assistant](#install-in-home-assistant) · [Card source](winter-home.js)
 
-**[Download the project](https://github.com/crowley15/winter-home-dashboard/archive/refs/heads/main.zip)** · [Dashboard YAML](dashboard.yaml) · [Card source](winter-home.js) · [Customization](#make-it-yours)
+An illustrated Home Assistant dashboard for a shared tablet or phone. The ski trail gives way to a warm A-frame at night. Each drawing sits inside its card, leaving the controls easy to read.
 
-<table><tr><td width="65%"><img src="winter-family-pencil.webp" alt="The daytime ski trip and nighttime cabin artwork"></td><td><img src="winter-almanac.webp" alt="The nine illustrations used across the dashboard"></td></tr></table>
+![Daytime home dashboard with family calendar, routines, energy, media and cleaning](home-day.jpg)
 
-## Try it with a sample household
+## Explore the dashboard
+
+Open the demo and tap **Library visit** to see the event’s time, location and notes. Choose **Calendar** and tap **Fitness** to hide its classes. Try **Night** or switch to **Phone layout**. The demo runs in your browser with fictional data and no connection to a home.
+
+<details>
+<summary>Open the screenshot gallery · 14 more views</summary>
+
+<table>
+<tr><td width="50%"><strong>Home after dark</strong><br><a href="home-night.jpg"><img src="home-night.jpg" alt="Home after dark"></a></td><td width="50%"><strong>The week across four calendars</strong><br><a href="week.jpg"><img src="week.jpg" alt="The week across four calendars"></a></td></tr>
+<tr><td width="50%"><strong>Time, location and notes</strong><br><a href="event.jpg"><img src="event.jpg" alt="Time, location and notes"></a></td><td width="50%"><strong>The week with Fitness hidden</strong><br><a href="filtered.jpg"><img src="filtered.jpg" alt="The week with Fitness hidden"></a></td></tr>
+<tr><td width="50%"><strong>Manual brightness by room</strong><br><a href="lights.jpg"><img src="lights.jpg" alt="Manual brightness by room"></a></td><td width="50%"><strong>Lights at night</strong><br><a href="lights-night.jpg"><img src="lights-night.jpg" alt="Lights at night"></a></td></tr>
+<tr><td width="50%"><strong>Daily net export</strong><br><a href="energy.jpg"><img src="energy.jpg" alt="Daily net export"></a></td><td width="50%"><strong>Grid totals at night</strong><br><a href="power-night.jpg"><img src="power-night.jpg" alt="Grid totals at night"></a></td></tr>
+<tr><td width="50%"><strong>TV and music</strong><br><a href="media.jpg"><img src="media.jpg" alt="TV and music"></a></td><td width="50%"><strong>Two vehicles</strong><br><a href="garage.jpg"><img src="garage.jpg" alt="Two vehicles"></a></td></tr>
+<tr><td width="50%"><strong>Upstairs and downstairs</strong><br><a href="cleaning.jpg"><img src="cleaning.jpg" alt="Upstairs and downstairs"></a></td><td width="50%"><strong>Routines, tasks and laundry</strong><br><a href="house.jpg"><img src="house.jpg" alt="Routines, tasks and laundry"></a></td></tr>
+<tr><td width="50%"><strong>Phone layout · Home</strong><br><a href="phone.jpg"><img src="phone.jpg" alt="Phone layout · Home"></a></td><td width="50%"><strong>Phone layout · Calendar</strong><br><a href="phone-week.jpg"><img src="phone-week.jpg" alt="Phone layout · Calendar"></a></td></tr>
+</table>
+</details>
+
+## Run the demo locally
 
 Unzip the project, open a terminal in the folder containing `index.html`, and run the following command.
 
@@ -23,7 +41,7 @@ Open [the local demo](http://127.0.0.1:8080/). Switch to Night, move a light sli
 | Home | See the next three events, weather, energy, routines, TV and cleaning together. |
 | Lights | Drag brightness sliders or tap Off, 10%, 50% or 100%. |
 | Garage | Compare two vehicle sensors and open their Home Assistant details. |
-| Calendar | Browse seven days starting today. Tap a calendar name to hide or show it. |
+| Calendar | Browse seven days starting today. Tap a calendar name to hide or show it. Open any event on Home or Calendar for the full entry. |
 | Energy | Compare live production and use with the net grid total since midnight. |
 | TV & sound | See the current title and artist, open player controls or launch a script. |
 | Cleaning | Check both vacuum states and open their device controls. |
@@ -32,7 +50,7 @@ Open [the local demo](http://127.0.0.1:8080/). Switch to Night, move a light sli
 ## Install in Home Assistant
 
 1. Create `/config/www/winter-home/`. Copy **winter-home.js**, **winter-family-pencil.webp** and **winter-almanac.webp** into it. Keep the filenames together. Files in this folder may be publicly accessible.
-2. Add `/local/winter-home/winter-home.js?v=1` as a JavaScript module under dashboard resources. Refresh your browser.
+2. Add `/local/winter-home/winter-home.js?v=1.1.0` as a JavaScript module under dashboard resources. Refresh your browser.
 3. Create an empty dashboard. In its raw configuration editor, paste [dashboard.yaml](dashboard.yaml) and save. Use a new dashboard to keep your existing one intact.
 4. Check the sample screens with `demo: true`. Replace the example IDs with entities from your own installation. Set `demo: false` when ready. Light, routine and app buttons issue commands immediately in live mode.
 
