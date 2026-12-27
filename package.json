@@ -1,1 +1,1 @@
-{"name":"casa-icaro","version":"1.2.0","type":"module","private":true,"scripts":{"test":"node test.mjs && node demo-test.mjs"}}
+{"name":"casa-icaro","version":"1.2.1","type":"module","private":true,"scripts":{"test":"node test.mjs && node demo-test.mjs"}}

@@ -32,7 +32,7 @@ const rooms=['Nursery','Living room','Dining','Kitchen','Primary','Closet','Bath
 const scenes=['Leave','Return','Good morning','Nursery lamp','Cook','Eat','Relax','TV','Bedtime','All off']
 const apps=['Gramaton','YouTube TV','SmartTube','Disney+','Peacock','Paramount+','ESPN','HBO Max']
 const tracks=['Acoustic mornings','Winter jazz radio','Mountain drive','Evening piano','Sunday vinyl'],tasks=['Return library books','Pick up skates','Water the plants','Charge the car'],done=new Set()
-const floors=[['Living','Kitchen','Dining','Hall','Office','Nursery','Bedroom','Bath'],['Workshop','Studio','Hall','Laundry','Bedroom','Storage']],chosen=[new Set(), new Set()],bots=['Docked','Charging']
+const floors=[['Living','Kitchen','Dining','Hall','Office','Nursery','Bedroom','Bath'],['Utilities','Bar','Laundry','Parlor','Bedroom','Workshop']],chosen=[new Set(), new Set()],bots=['Docked','Charging']
 const seen=e=>!hidden.has(e.owner)
 const agenda=()=>card('',title('Family calendar','Calendar')+events.filter(e=>seen(e)&&e.start>new Date()).slice(0,3).map(e=>b(`<span>${e.i?date(e.start,{weekday:'short',day:'numeric'}):'Today'}</span><span style="--t:${colors[e.owner]}"><b>${e.name}</b><small>${clock(e.start)} · ${owners[e.owner]}</small></span>`,'event:'+e.id,'entry flat')).join('')+ (hidden.size===4?'<p>All calendars hidden</p>':'')+b('▦  This week  ›','Calendar','all'),'agenda')
 const sceneBtns=a=>a.map(n=>b(n,'scene:'+n,scene===n?'on':''))
@@ -61,10 +61,19 @@ const lights=()=>grid(['Living spaces','Bed & bath','Office & utility'].map((n,i
 }))))
 const energy=()=>grid([card('Power now','<div class="flow"><span></span>'+stat('Solar ↓','4.52 kW','gold')+'<span></span>'+stat('Charging ←','0.60 kW')+art(0)+stat('→ Export','0.75 kW')+'<span></span>'+stat('↓ Home','3.17 kW')+'</div>'),stack(card('Powerwall',line('Battery charge','74%')+'<progress max="100" value="74"></progress>'+line('Capacity','13.5 kWh'),'on'),card('Solar',line('Generated today','25.6 kWh')+line('Estimate today','32 kWh')+line('Tomorrow','29 kWh')+b('Forecast','Solar forecast')),card('Grid today',line('Imported','6.4 kWh')+line('Exported','9.2 kWh')+line('Net export today','2.8 kWh')+b('History & sources','History')))],2)
 const garage=()=>grid(['Forest SUV','Midnight EV'].map((n,i)=>stack(band(n,7+i,`<strong class="stat">${i?43:82}%</strong>${i?95:246} mi · ${!i?'Unplugged':charging?'Charging':'Plugged in'}`,i?'green':'blue'),card(i?'Vehicle':'Charger',i?line('Cabin','65°F')+line('Outside','32°F')+line('Odometer','12,872 mi')+line('Plug','Connected'):line('Session','9.4 kWh')+line('Charging power',charging?'7.2 kW':'0 kW')+line('Session cost','$1.41')+line('Charge limit',limit+'%')),tiles([b('Vehicle details','car:'+i),i?b('Charge limit','limit'):b(charging?'Stop charging':'Start charging','charge')]))),2)
-const tvTitle=()=>['The long trail','Winter wildlife · Nature TV','Cabin workshop','Snow day','Saturday match','Stargazing','Game highlights','Mountain stories'][apps.indexOf(app)]
+let selectedShow='',guide=0
+const categories=['Premier League','Champions League','College football · Top 25','Harry Potter','Automations']
+const listings=[
+ [['City vs. Forest','YouTube TV','Live · USA Network'],['Albion vs. Wanderers','Peacock','Tomorrow · 10 AM']],
+ [['Athletic vs. Sporting','Paramount+','Tuesday · 1 PM'],['Dynamo vs. United','Paramount+','Wednesday · 1 PM']],
+ [['#8 Wolves vs. #15 Hawks','YouTube TV','Live · ESPN'],['#21 Bears vs. Tigers','YouTube TV','Friday · 5 PM']],
+ [['Harry Potter · Episode 1','HBO Max','Available'],['Harry Potter · Episode 2','HBO Max','Available'],['Harry Potter · Episode 3','HBO Max','Sunday · 6 PM']]
+]
+const schedules=()=>stack(tiles(categories.map((n,i)=>b(n,'guide:'+i,i===guide?'on':'')),shell.clientWidth<790?2:5),guide===4?card('Scheduled routines',line('Good morning','Weekdays · 7 AM')+line('Match day','Automatic tuning')+line('Night vacuum','9 PM')):card(categories[guide],stack(...listings[guide].map(([n,service,time],i)=>b('<span>'+time+' · '+n+'</span><span>'+service+' ›</span>','show:'+guide+':'+i,'split')),'<small>Sample listings · Choose a title to try the TV controls.</small>')),b('TV & sound'))
+const tvTitle=()=>selectedShow||['The long trail','Winter wildlife · Nature TV','Cabin workshop','Snow day','Saturday match','Stargazing','Game highlights','Mountain stories'][apps.indexOf(app)]
 const tvView=()=>grid([stack(band('Living room · Google TV',1,tv?`<strong class="stat">${playing?'Playing':'Paused'}</strong>${app} · ${tvTitle()}`:'Display off','peach'),tiles([b(tv?'TV off':'TV on','power'),b('Mute','mute'),b('Volume '+vol,'vol')],3),card('Google TV apps',tiles(appBtns(apps),4)),tiles(actions(['Music','Schedules']))),card('Google TV remote',tiles(actions(['Back','↑','Home screen','←','Select','→','Previous','↓','Next'],'remote:'),3)+'<br>'+tiles([b('Volume −','minus'),b(playing?'Pause':'Play','play'),b('Volume +','plus')],3)+'<br><h3>Volume presets · by count</h3>'+tiles([10,15,20,25,30].map(v=>b(v,'vol:'+v,v===vol?'on':'')),5))],2)
 const musicView=()=>grid([stack(band('Spotify',5,`<h2>${tracks[song]}</h2>${music?'Playing':'Paused'} · ${speaker}`,'peach'),tiles([b('Previous','skip:4'),b(music?'Pause':'Play','music'),b('Next','skip:1')],3),card('Recently played',tracks.map((n,i)=>b(n+' · '+['Playlist','Radio','Playlist','Mix','Playlist'][i]+'   ▷','track:'+i,'flat')).join(''))),card('Speakers',`<label>Volume · <b>${volume}%</b><input type="range" data-music="1" value="${volume}"></label>`+tiles(['Everywhere','Living room','Kitchen','Office'].map(n=>b(n,'speaker:'+n,n===speaker?'on':'')))+'<br>'+b('TV & sound'))],2)
-const cleaning=()=>stack(`<div class="split"><h2>Clean by room</h2>${b('Presets & controls','Presets','on')}</div>`,grid(floors.map((a,i)=>card(i?'Downstairs':'Upstairs',stack(line(bots[i],i?'90%':'100%'),'<div class="plan">'+a.map((n,j)=>b(n,'room:'+i+':'+j,chosen[i].has(j)?'on':'').replace('<button',`<button style="grid-column:span ${(i?[4,2,2,4,3,3]:[4,2,2,2,2,2,2,2])[j]};${chosen[i].has(j)?'':'background:var(--'+['peach','green','blue','gold'][j%4]+')'}"`)).join('')+'</div>',tiles(['Vacuum','Mop','Both'].map(n=>b(n,'mode:'+n,n===mode?'on':'')),3),b('Clean '+(chosen[i].size?chosen[i].size+' selected rooms':'entire floor'),'clean:'+i,'primary'),tiles([b('Dock','dock:'+i),b('Controls','bot:'+i)])))) ,2))
+const cleaning=()=>stack(`<div class="split"><h2>Clean by room</h2>${b('Presets & controls','Presets','on')}</div>`,grid(floors.map((a,i)=>card(i?'Downstairs':'Upstairs',stack(line(bots[i],i?'90%':'100%'),'<div class="plan">'+a.map((n,j)=>b(n,'room:'+i+':'+j,chosen[i].has(j)?'on':'').replace('<button',`<button style="grid-column:span ${(i?[3,3,3,3,3,3]:[4,2,2,2,2,2,2,2])[j]};${chosen[i].has(j)?'':'background:var(--'+['peach','green','blue','gold'][j%4]+')'}"`)).join('')+'</div>',tiles(['Vacuum','Mop','Both'].map(n=>b(n,'mode:'+n,n===mode?'on':'')),3),b('Clean '+(chosen[i].size?chosen[i].size+' selected rooms':'entire floor'),'clean:'+i,'primary'),tiles([b('Dock','dock:'+i),b('Controls','bot:'+i)])))) ,2))
 const directory=a=>a.map(n=>b(n+'   ›','go:'+n,'flat')).join('')
 const more=()=>grid([stack(card('Household',directory(['Calendar','Tasks','Cleaning','Laundry','Schedules']))),stack(card('Kitchen',directory(['Recipes','Timers'])),card('Entertainment',directory(['TV & sound','Music']))),stack(card('Outdoors & energy',directory(['Energy','Map','Weather','Garage'])),card('Entry & security',directory(['Security','Cameras','Alerts'])))])
 const house=()=>grid([stack(band('Routines',3,'Home & away','green'),tiles(sceneBtns(scenes)),b('Lights')),card('Comfort', [['Sleep mode',sleep,'sleep'],['Attic fan',fan,'fan'],['Guest mode',guest,'guest']].map(([n,v,k])=>'<h3>'+n+'</h3>'+tiles([b('On',k+':1',v?'on':''),b('Off',k+':0',!v?'on':'')])+'<br>').join('')),card('Around the house',directory(['Tasks','Schedules','Cleaning','Laundry','Timers','Security']))])
@@ -75,7 +84,7 @@ const views={Home:home,Calendar:calendar,Lights:lights,Energy:energy,Garage:gara
  'Map':()=>grid(['<div class="map">'+b('Alex','person:0').replace('<button','<button style="top:36%;left:23%"')+b('Sam','person:1').replace('<button','<button style="top:57%;left:63%"')+'</div>',card('Family map',line('Alex','At the library')+line('Sam','Home')+'<p>Illustrative map · Fictional positions</p>'+b('Family calendar','Calendar'))],2),
  Cameras:()=>grid(cameras.map((n,i)=>tile(n,[3,4,0][i],'Illustrated preview','blue','cam:'+i))),
  Laundry:()=>grid([band('Washer',6,'Cycle complete','blue'),card('Dryer',line('Power','Off')+line('Cycle','Idle'))],2),
- Schedules:()=>card('Scheduled routines',line('Good morning','Weekdays · 7 AM')+line('Match day','Liverpool · Automatic tuning')+line('Night vacuum','9 PM')+b('TV & sound')),
+ Schedules:schedules,
  Security:()=>card('Security',line('Alarm',alarm?'Armed':'Disarmed')+line('Front door','Closed')+line('Garage','Closed')+tiles([b(alarm?'Disarm':'Arm away','alarm'),b('Cameras')])),
  Bedside:()=>card('Bedside',tiles([b(sleep?'Wake up':'Sleep mode','sleep'),b('Nursery lamp','scene:Nursery lamp'),b('Music'),b('Lights')])),
  Timers:()=>card('Timers','<h2 id="timer">'+timerText()+'</h2>'+tiles([5,10,15,30].map(n=>b(n+' min','timer:'+n)).concat(b('Cancel','timer:0')))),
@@ -123,7 +132,9 @@ function act(k){
  case 'charge':charging=!charging;break
  case 'limit':if(!x)return pop('Charge limit',tiles([60,70,80,90,100].map(n=>b(n+'%','limit:'+n,limit===n?'on':''))));limit=i;note('Charge limit · '+i+'%');break
  case 'car':return pop(i?'Midnight EV':'Forest SUV',line('Range',i?'95 miles':'246 miles')+line('Battery',i?'43%':'82%')+line('Doors','Locked')+line('Location','Home'))
- case 'app':app=x;playing=tv=true;note(app+' · Sample playback');break
+ case 'guide':guide=i;break
+ case 'show':{const [n,service,time]=listings[i][+y];selectedShow=n;app=service;tv=true;playing=/Live|Available/.test(time);if(!playing)selectedShow+=' · '+time;return go('TV & sound')}
+ case 'app':selectedShow='';app=x;playing=tv=true;note(app+' · Sample playback');break
  case 'play':playing=tv?!playing:true;tv=true;break
  case 'power':tv=!tv;break
  case 'mute':vol=vol?0:20;break
