@@ -1,4 +1,4 @@
-// Casa ícaro • a dependency-free Home Assistant dashboard card
+// casa ícaro • a dependency-free Home Assistant dashboard card
 // Keep sample data separate from the live entity map.
 const example = {
   weather: ['sunny', { temperature: 32, temperature_unit: '°F' }],

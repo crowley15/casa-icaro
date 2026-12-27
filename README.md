@@ -1,4 +1,4 @@
-# Casa ícaro
+# casa ícaro
 
 An illustrated Home Assistant dashboard for a kitchen tablet or phone. Follow a family onto the ski trail by day and into a warm A-frame at night. The drawings live inside the cards so the controls keep their contrast.
 
