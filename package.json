@@ -1,1 +1,1 @@
-{"name":"winter-home-dashboard","version":"1.0.0","type":"module","private":true,"scripts":{"test":"node test.mjs"}}
+{"name":"winter-home-dashboard","version":"1.1.0","type":"module","private":true,"scripts":{"test":"node test.mjs"}}
