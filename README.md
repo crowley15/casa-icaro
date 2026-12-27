@@ -1,6 +1,6 @@
 <h1 align="center">casa ícaro</h1>
 <p align="center">An illustrated Home Assistant dashboard for the wall and the palm of your hand.</p>
-<p align="center"><strong><a href="https://crowley15.github.io/casa-icaro/">Try the live demo ↗</a>　 ·　 <a href="TOUR.md">Take the 17-screen tour</a>　 ·　 <a href="SETUP.md">Install the card</a></strong></p>
+<p align="center"><strong><a href="https://crowley15.github.io/casa-icaro/">Try the live demo ↗</a>　 ·　 <a href="TOUR.md">Take the 18-screen tour</a>　 ·　 <a href="SETUP.md">Install the card</a></strong></p>
 
 [![Daytime Home with a family on the ski trail, upcoming events, routines, energy, TV and vacuum controls](day.jpg)](https://crowley15.github.io/casa-icaro/)
 
@@ -18,7 +18,7 @@ On the phone, **Leave** and **Return** sit just below the weather. Tap an event 
 
 ## Movie night, from one screen
 
-Pick a streaming app, set a familiar volume or use the Google TV remote. For music, open **Music** and choose from five recently played playlists, mixes and radio stations.
+Open **Schedules** to choose a match or episode in the demo. Pick a streaming app, set a familiar volume or use the Google TV remote. For music, open **Music** and choose from five recently played playlists, mixes and radio stations.
 
 ![Google TV app launcher, directional remote and volume presets](remote.jpg)
 

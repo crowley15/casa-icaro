@@ -2,7 +2,7 @@
 
 [Try the demo](https://crowley15.github.io/casa-icaro/) · [Project overview](README.md) · [Setup](SETUP.md)
 
-All 17 screens use fictional household data. Select an image to see it at its original size.
+All 18 screens use fictional household data. Select an image to see it at its original size.
 
 ## 01　Home in daylight
 
@@ -40,67 +40,73 @@ Launch an app or choose a volume preset from 10 to 30.
 
 ![TV and sound](remote.jpg)
 
-## 07　Recently played
+## 07　From schedule to screen
+
+Choose a sample match or episode. A live selection takes you to the simulated player, while upcoming listings show the scheduled time and service.
+
+![TV schedules](guide17.jpg)
+
+## 08　Recently played
 
 Pick a playlist, mix or radio station and choose where it plays.
 
 ![Recently played](tour-music.jpg)
 
-## 08　Clean by room
+## 09　Clean by room
 
-Select two rooms upstairs, choose a cleaning mode and send the vacuum out. Both floor plans are fictional.
+Select the Bar and Parlor downstairs, choose a cleaning mode and send the vacuum out. Both floor plans are fictional.
 
-![Clean by room](tour-cleaning.jpg)
+![Clean by room](rooms17.jpg)
 
-## 09　Room lighting
+## 10　Room lighting
 
 Amber marks the rooms with lights on. Each slider has quick presets.
 
 ![Room lighting](dimmers.jpg)
 
-## 10　Lighting at night
+## 11　Lighting at night
 
 The same twelve controls stay in place in the darker theme.
 
 ![Lighting at night](tour-lights-night.jpg)
 
-## 11　A shared week
+## 12　A shared week
 
 See four color-coded calendars together.
 
 ![A shared week](tour-week.jpg)
 
-## 12　A quieter week
+## 13　A quieter week
 
 Tap Fitness to hide classes without removing any events.
 
 ![A quieter week](tour-filtered.jpg)
 
-## 13　Inside an event
+## 14　Inside an event
 
 Open a calendar entry for times, location, notes and a sample departure reminder.
 
 ![Inside an event](tour-event.jpg)
 
-## 14　Household controls
+## 15　Household controls
 
 Set sleep mode, switch the attic fan or jump to household tasks.
 
 ![Household controls](tour-house.jpg)
 
-## 15　Find a destination
+## 16　Find a destination
 
 Browse by activity, from recipes and timers to energy and security.
 
 ![Find a destination](tour-more.jpg)
 
-## 16　Phone Home
+## 17　Phone Home
 
 The next three events sit above the shortcuts.
 
 ![Phone Home](tour-phone.jpg)
 
-## 17　A week on the phone
+## 18　A week on the phone
 
 Choose a date and read that day’s events without scrolling past the rest of the week.
 
