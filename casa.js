@@ -40,7 +40,7 @@ const appBtns=a=>a.map(n=>b(n,'app:'+n,tv&&app===n?'on':''))
 const top=()=>`<aside>${b(alert?'♢  1':'♢  Alerts','Alerts',alert?'warn':'')}<strong>${date(now,shell.clientWidth<790?{weekday:'short',day:'numeric',month:'short'}:{weekday:'long',month:'long',day:'numeric'})}</strong><span class="push"></span>${b('Timers')+b(sleep?'Sleep on':'Sleep mode','sleep','desk')+b(alarm?'Armed':'Disarmed','Security','on')+b(night?'☀ Day':'☾ Night','theme')}</aside>`
 const pad=s=>'<div class="pad">'+s+'</div>'
 const home=()=>{
- const hero=b(`<span class="scene"></span><span class="split"><strong class="time" id="time">${clock(new Date())}</strong><span>${night?'☾ 23° Clear':'☀ 32° Sunny'}</span></span>`,'Weather','hero')
+ const hero=b(`<span class="scene"></span><span class="split"><strong class="time" id="time">${clock(new Date())}</strong><span>${night?'☾ 23° Clear':'☀ 32° Sunny'}<br><small>H 34°　L 18°</small></span></span>`,'Weather','hero')
  const routines=card('',title('Routines','House')+tiles(sceneBtns(scenes.slice(0,2)))+tiles(sceneBtns(scenes.slice(4)),3),'flex')
  const energy=card('',band('Energy',0,'Solar <b>4.52 kW</b><br>Home <b>3.17 kW</b><br>Net export today <b>2.8 kWh</b>','blue','Energy')+pad(tiles([stat('Solar estimate',night?'29 kWh':'32 kWh','card'),stat('Powerwall','74%','card')])),'tight')
  const media=card('',band('TV & sound',1,tv?app+' · '+(playing?'Playing':'Paused')+'<br>'+tvTitle():'Display off','peach','TV & sound')+pad(tiles(appBtns(apps.slice(0,4)))),'tight')
@@ -85,7 +85,9 @@ const directory=a=>a.map(n=>b(n+'   ›','go:'+n,'flat')).join('')
 const more=()=>grid([stack(card('Household',directory(['Calendar','Tasks','Cleaning','Laundry','Schedules']))),stack(card('Kitchen',directory(['Recipes','Timers'])),card('Entertainment',directory(['TV & sound','Music']))),stack(card('Outdoors & energy',directory(['Energy','Map','Weather','Garage'])),card('Entry & security',directory(['Security','Cameras','Alerts'])))])
 const house=()=>grid([stack(band('Routines',3,'Home & away','green'),tiles(sceneBtns(scenes)),b('Lights')),card('Comfort', [['Sleep mode',sleep,'sleep'],['Attic fan',fan,'fan'],['Guest mode',guest,'guest']].map(([n,v,k])=>'<h3>'+n+'</h3>'+tiles([b('On',k+':1',v?'on':''),b('Off',k+':0',!v?'on':'')])+'<br>').join('')),card('Around the house',directory(['Tasks','Schedules','Cleaning','Laundry','Timers','Security']))])
 const cameras=['Front door','Nursery','Sunroom']
-const forecast=()=>stack(band('Weather',0,night?'Clear · 23°F':'Sunny · 32°F','blue'),card('7-day forecast',grid([32,37,42,38,30,29,32].map((v,i)=>stat(date(day(i),{weekday:'short'}),v+'°',i%2?'soft':'blue').replace('</div>',(i%2?'Snow':'Clear')+' · '+(v-14)+'° low</div>')),7)))
+const weather19=[[34,18,'Sunny',0,0],[37,22,'Partly cloudy',10,0],[31,17,'Snowy',65,4],[28,11,'Snowy',90,7],[30,12,'Snowy',60,3],[35,15,'Cloudy',10,0],[42,24,'Rain',50,0]]
+const wxdate19=i=>date(day(i),{weekday:'short',month:'short',day:'numeric'})
+const forecast=()=>stack(band('Weather',0,night?'Clear · 23°F':'Sunny · 32°F','blue'),grid([b('Next snowfall · '+wxdate19(2)+' – '+wxdate19(4)+' · 14″ total','snow19'),b('Next rain · '+wxdate19(6)+' · 0.12″','wx19:6')],2),card('7-day forecast',grid(weather19.map(([v,l,c,ch],i)=>b('<b>'+date(day(i),{weekday:'short'})+'</b><br>'+v+'° / '+l+'°<br>'+c+'<br>'+ch+'%','wx19:'+i)),shell.clientWidth<790?2:7)))
 const views={Home:home,Calendar:calendar,Lights:lights,Energy:energy,Garage:garage,'TV & sound':tvView,Music:musicView,Cleaning:cleaning,House:house,More:more,Weather:forecast,
  'Tasks':()=>card('Todoist · '+(4-done.size)+' remaining',tasks.map((n,i)=>b((done.has(i)?'✓  ':'○  ')+n,'task:'+i,'flat')).join('')),
  'Map':()=>grid(['<div class="map">'+b('Alex','person:0').replace('<button','<button style="top:36%;left:23%"')+b('Sam','person:1').replace('<button','<button style="top:57%;left:63%"')+'</div>',card('Family map',line('Alex','At the library')+line('Sam','Home')+'<p>Illustrative map · Fictional positions</p>'+b('Family calendar','Calendar'))],2),
@@ -119,6 +121,8 @@ function act(k){
  switch(a){
  case 'close':return
  case 'theme':night=!night;break
+ case 'wx19':{const [hi,lo,sky,ch,snow]=weather19[i];return pop(wxdate19(i),line('Conditions',sky)+line('High / low',hi+'° / '+lo+'°')+line('Precipitation',ch+'%')+line('Snowfall',snow+'″')+line('Rain',i===6?'0.12″':'0″')+line('Wind',8+i+' mph')+line('Humidity',45+5*i+'%'))}
+ case 'snow19':return pop('Next snowfall',[2,3,4].map(i=>line(wxdate19(i),weather19[i][4]+'″')).join('')+line('Total','14″'))
  case 'event':{const e=events[i];return pop(e.name,'<b>'+owners[e.owner]+'</b><p>'+date(e.start)+' · '+clock(e.start)+' – '+clock(new Date(+e.start+3600000))+'</p><h3>Location</h3><p>'+e.place+'</p><h3>Notes</h3><p>'+e.notes+'</p>'+line('Drive time','12 min')+line('Leave reminder',clock(new Date(+e.start-27*60000)))+b('This week','Calendar'))}
  case 'filter':hidden.has(i)?hidden.delete(i):hidden.add(i);break
  case 'prev':week=Math.max(-4,week-1);break
